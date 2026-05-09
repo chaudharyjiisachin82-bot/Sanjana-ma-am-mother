@@ -192,32 +192,6 @@ section::before{
 }
 
 /* =========================
-MUSIC BUTTON
-========================= */
-
-.music-btn{
-    position:fixed;
-    top:20px;
-    right:20px;
-    z-index:1000;
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    border:none;
-    background:rgba(255,255,255,.4);
-    backdrop-filter:blur(10px);
-    cursor:pointer;
-    font-size:1.2rem;
-    color:#ff4f81;
-    box-shadow:0 8px 25px rgba(0,0,0,.15);
-    transition:.4s;
-}
-
-.music-btn:hover{
-    transform:scale(1.1);
-}
-
-/* =========================
 HERO
 ========================= */
 
@@ -865,20 +839,6 @@ BUTTON ENHANCEMENTS
     transform:scale(0.95);
 }
 
-.music-btn{
-    font-weight:600;
-    animation:musicPulse 2s ease-in-out infinite;
-}
-
-.music-btn:hover{
-    box-shadow:0 0 30px rgba(255,79,129,0.5);
-}
-
-@keyframes musicPulse{
-    0%,100%{box-shadow:0 0 10px rgba(255,79,129,0.3);}
-    50%{box-shadow:0 0 20px rgba(255,79,129,0.6);}
-}
-
 /* =========================
 LETTER STYLING
 ========================= */
@@ -1248,14 +1208,6 @@ RESPONSIVE
         font-size:0.95rem;
     }
 
-    .music-btn{
-        width:52px;
-        height:52px;
-        top:16px;
-        right:16px;
-        font-size:1rem;
-    }
-
     .blob-1,
     .blob-2,
     .blob-3,
@@ -1271,16 +1223,6 @@ RESPONSIVE
 
 <!-- PARTICLE CANVAS -->
 <canvas id="particleCanvas"></canvas>
-
-<!-- MUSIC -->
-<button class="music-btn" id="musicBtn">
-    <i class="fa-solid fa-music"></i>
-</button>
-
-<!-- Replace with your music -->
-<audio id="bgMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
 
 <!-- LOADER -->
 <div id="loader">
@@ -1622,27 +1564,7 @@ window.addEventListener('load', () => {
     }, 3000);
 });
 
-/* =========================
-MUSIC
-========================= */
 
-const music = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-
-let playing = false;
-
-musicBtn.addEventListener('click', () => {
-    if (!playing) {
-        music.play();
-        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-        musicBtn.style.animation = 'none';
-        setTimeout(() => musicBtn.style.animation = '', 10);
-    } else {
-        music.pause();
-        musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
-    }
-    playing = !playing;
-});
 
 /* =========================
 LOVE LETTER TYPING
